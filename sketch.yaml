@@ -1,0 +1,3 @@
+# Lets arduino-cli build without any extra flags, see README.md.
+default_fqbn: esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=32M,PSRAM=opi,PartitionScheme=app13M_data7M_32MB
+default_port: /dev/ttyACM0

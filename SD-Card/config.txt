@@ -1,0 +1,38 @@
+# Settings for AI Voice, see README.txt.
+# Restart the device after a change. Lines starting with # are comments.
+
+# WiFi (2.4 GHz only). Upper and lower case matter
+wifi_ssid = 
+wifi_password = 
+
+# LLM endpoint (OpenAI-compatible, http only). The URL includes the port and
+# usually ends with /v1
+llm_url = 
+llm_api_key = 
+llm_model = 
+
+# Whisper speech to text endpoint. Empty URL or key = same as the LLM
+whisper_url = 
+whisper_api_key = 
+stt_model = whisper-1
+
+# Piper text to speech endpoint. Empty URL or key = same as the LLM
+piper_url = 
+piper_api_key = 
+tts_model = tts-1
+
+# Language: en or de
+language = en
+
+# Voices for f_ and m_ images in both languages. The server must know these names
+voice_female_en = alloy
+voice_male_en = onyx
+voice_female_de = nova
+voice_male_de = onyx
+
+# Instructions for the LLM, on one line. Empty = built-in text
+prompt = 
+
+# Volume 0 to 100, microphone gain 0 to 37 (dB)
+volume = 85
+microphone_gain = 37
