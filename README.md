@@ -10,6 +10,29 @@ board: microphone --> LiteLLM: whisper-1 --> board --> LiteLLM: language model
 board: speaker    <-- LiteLLM: tts-1     <-- board <--
 ```
 
+## Required servers
+
+The board only records, plays and displays. These three services are not part of this
+project: you have to run them yourself, and the board must be able to reach them over WiFi.
+
+| Service | Task | Model name in our setup |
+| --- | --- | --- |
+| LLM | answers the question | any chat model, set as `llm_model` |
+| [Whisper](https://github.com/openai/whisper) | speech to text (STT) | `whisper-1` |
+| [Piper](https://github.com/OHF-Voice/piper1-gpl) | text to speech (TTS) | `tts-1` |
+
+We use the [LiteLLM](https://github.com/BerriAI/litellm) proxy, which offers all three at one
+address with one API key. `whisper-1` and `tts-1` are the names we gave the models there: the
+proxy forwards them to a Whisper and a Piper server. Other names work too, set them as
+`stt_model` and `tts_model`.
+
+LiteLLM is not required. `whisper_url` and `piper_url` can point to separate servers, as long
+as each one offers the OpenAI-compatible API over plain http: `/chat/completions`,
+`/audio/transcriptions` and `/audio/speech` (16-bit mono WAV).
+
+Running Whisper on a CPU can noticeably delay the answer, because the whole recording has to
+be recognised before the LLM is asked. A GPU or a smaller Whisper model shortens the wait.
+
 ## Setup
 
 1. Upload (esp32 core 4.0.0, no extra libraries), from this folder:
@@ -74,9 +97,10 @@ image starts a new conversation; otherwise the last six questions are remembered
 
 ## Power key
 
-`IGNORE_POWER_KEY` in `config.h` is set to 1, so holding the power key does not switch the
-device off. This is a workaround for a board with a stuck key, which otherwise loses power
-every 6 seconds. Set it to 0 for boards with a working key.
+Holding the power key for about 6 seconds switches the device off. If a board loses power
+every 6 seconds by itself, its power key is probably stuck. As a workaround, set
+`IGNORE_POWER_KEY` in `config.h` to 1 and upload again: the key is then ignored, and only
+unplugging the power switches the device off.
 
 ## Images and voices
 

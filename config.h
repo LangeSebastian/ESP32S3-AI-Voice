@@ -41,10 +41,10 @@
   "Sprache, ohne Listen, Markdown oder Emojis."
 
 // ---- Power key ----
-// 1: holding the power key no longer switches the device off. Needed for a board
-// whose key is stuck: its power chip would switch it off after 6 seconds.
-// 0: normal behaviour.
-#define IGNORE_POWER_KEY 1
+// 0: normal behaviour, holding the power key switches the device off.
+// 1: the power key is ignored. Only needed for a board whose key is stuck: its
+// power chip would otherwise switch it off after 6 seconds.
+#define IGNORE_POWER_KEY 0
 
 // ---- Sound ----
 #define SPEAKER_VOLUME "85"   // 0 to 100
