@@ -56,7 +56,7 @@ commit the filled-in file, it contains your WiFi password and API key.
 [`doc/3DPrint/ESP32S3-AI-Voice.3mf`](doc/3DPrint/ESP32S3-AI-Voice.3mf) contains the
 3D-printable housing: body, cover ("Deckel") and three buttons on one plate. The project
 was made with Creality Print for a K2 Pro: PLA, 0.4 mm nozzle, 0.2 mm layers, no supports.
-The housing has [its own license](#license).
+The housing has [its own license](#license). You can find it for easy printing on [CrealityCloud](https://www.crealitycloud.com/model-detail/6b35a071ade33a2803398cd5)
 
 ## Settings
 
